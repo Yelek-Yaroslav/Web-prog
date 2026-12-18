@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Штрих — Каталог канцтоварів (jQuery + JSON)</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a href="#" class="brand">
+        <span class="brand-accent">Ш</span>трих
+      </a>
+      <button type="button" class="fav-toggle-btn" id="onlyFavsBtn">
+        ★ Обране
+        <span class="badge-count" id="favCount">0</span>
+      </button>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="categories-bar">
+      <div class="categories-head">
+        <h2>Категорії</h2>
+        <span class="meta-text" id="categoriesCount">0 напрямів</span>
+      </div>
+      <div class="category-pills" id="categoryPills"></div>
+    </section>
+
+    <div class="catalog-layout">
+      <aside class="filters-panel">
+        <div class="filters-head">
+          <h2>Фільтри</h2>
+          <button type="button" class="reset-link" id="resetFiltersBtn">Скинути</button>
+        </div>
+
+        <div class="filter-group">
+          <label for="searchInput">Пошук</label>
+          <input type="text" id="searchInput" placeholder="Назва, бренд, опис...">
+        </div>
+
+        <div class="filter-group">
+          <label for="manufacturerSelect">Виробник</label>
+          <select id="manufacturerSelect">
+            <option value="all">Усі виробники</option>
+          </select>
+        </div>
+
+        <div class="filter-group">
+          <label>Ціна, ₴</label>
+          <div class="price-row">
+            <input type="number" id="minPriceInput" placeholder="Від" min="0">
+            <input type="number" id="maxPriceInput" placeholder="До" min="0">
+          </div>
+        </div>
+
+        <div class="filter-group">
+          <label for="sortSelect">Сортування</label>
+          <select id="sortSelect">
+            <option value="name-asc">За назвою (А → Я)</option>
+            <option value="name-desc">За назвою (Я → А)</option>
+            <option value="price-asc">Спочатку дешевші</option>
+            <option value="price-desc">Спочатку дорожчі</option>
+          </select>
+        </div>
+
+        <div class="stats-box">
+          <div class="stat-line">
+            <span>Показано товарів</span>
+            <strong id="shownCount">0</strong>
+          </div>
+          <div class="stat-line">
+            <span>Середня ціна</span>
+            <strong id="avgPrice">0 ₴</strong>
+          </div>
+        </div>
+      </aside>
+
+      <section class="content-area">
+        <div class="content-head">
+          <div>
+            <span class="eyebrow">Асортимент магазину «Штрих»</span>
+            <h1>Каталог канцтоварів <span class="title-count" id="totalBadge">0</span></h1>
+          </div>
+          <span class="status-note" id="loadStatus">Завантаження JSON...</span>
+        </div>
+
+        <div class="products-grid" id="productsGrid"></div>
+      </section>
+    </div>
+  </main>
+
+  <div class="modal-overlay" id="productModal">
+    <div class="modal-card">
+      <button type="button" class="modal-close" id="modalCloseBtn" aria-label="Закрити">×</button>
+      <div id="modalContent"></div>
+    </div>
+  </div>
+
+  <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Штрих — Каталог канцтоварів</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <div class="logo">
+        <span>Ш</span>трих
+      </div>
+      <div class="status-pill" id="statusInfo">Завантаження...</div>
+    </div>
+  </header>
+
+  <main class="layout">
+    <aside class="sidebar">
+      <div class="sidebar-panel">
+        <div class="panel-head">
+          <h2>Категорії</h2>
+        </div>
+        <ul class="categories-list" id="categoriesList"></ul>
+      </div>
+
+      <button class="see-all-btn active" id="seeAllBtn">Усі товари</button>
+    </aside>
+
+    <section class="catalog">
+      <div class="catalog-header">
+        <div>
+          <span class="catalog-eyebrow">Асортимент магазину «Штрих»</span>
+          <h1 id="sectionTitle">Усі товари</h1>
+        </div>
+        <span class="count-badge" id="itemsCount">0 шт.</span>
+      </div>
+
+      <div class="products-grid" id="productsContainer"></div>
+    </section>
+  </main>
+
+  <div class="modal hidden" id="productModal">
+    <div class="modal-backdrop" id="modalBackdrop"></div>
+    <div class="modal-card">
+      <button class="modal-close" id="modalClose" aria-label="Закрити">×</button>
+      <div id="modalBody"></div>
+    </div>
+  </div>
+
+  <script src="index.js" defer></script>
+</body>
+</html>

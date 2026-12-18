@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <title>Штрих — Додавання товару</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <a href="register.html" class="logo"><span>Ш</span>трих</a>
+      <nav class="nav-links">
+        <a href="register.html">Реєстрація</a>
+        <a href="login.html">Авторизація</a>
+        <a href="add_product.html" class="active">Додати товар</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="card">
+      <span class="eyebrow">Панель адміністратора</span>
+      <h1>Додавання товару у каталог</h1>
+      <p class="subtitle">Заповніть характеристики нового товару для магазину «Штрих».</p>
+
+      <form action="add_product.php" method="post">
+        <div class="form-group">
+          <label for="name">Назва товару:</label>
+          <input type="text" id="name" name="name" placeholder="Блокнот Moleskine Classic" required>
+        </div>
+        <div class="form-group">
+          <label for="category">Категорія:</label>
+          <select id="category" name="category">
+            <option value="Письмове">Письмове</option>
+            <option value="Папір">Папір</option>
+            <option value="Для творчості">Для творчості</option>
+            <option value="Офісне приладдя">Офісне приладдя</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label for="brand">Бренд / виробник:</label>
+          <input type="text" id="brand" name="brand" placeholder="Moleskine" required>
+        </div>
+        <div class="form-group">
+          <label for="price">Ціна (грн):</label>
+          <input type="number" id="price" name="price" step="0.01" min="0" placeholder="780" required>
+        </div>
+        <div class="form-group">
+          <label for="stock">Кількість на складі (шт.):</label>
+          <input type="number" id="stock" name="stock" min="0" placeholder="10" required>
+        </div>
+        <div class="form-group">
+          <label for="description">Опис товару:</label>
+          <textarea id="description" name="description" rows="3" placeholder="Тверда обкладинка, кремовий папір..."></textarea>
+        </div>
+        <button type="submit" class="btn">Додати товар</button>
+      </form>
+    </div>
+  </main>
+</body>
+</html>

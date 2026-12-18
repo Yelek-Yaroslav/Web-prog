@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <title>Штрих — Авторизація</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <a href="register.html" class="logo"><span>Ш</span>трих</a>
+      <nav class="nav-links">
+        <a href="register.html">Реєстрація</a>
+        <a href="login.html" class="active">Авторизація</a>
+        <a href="add_product.html">Додати товар</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="card">
+      <span class="eyebrow">Особистий кабінет</span>
+      <h1>Авторизація</h1>
+      <p class="subtitle">Увійдіть у свій акаунт магазину канцтоварів «Штрих».</p>
+
+      <form action="login.php" method="post">
+        <div class="form-group">
+          <label for="email">Логін або Email:</label>
+          <input type="text" id="email" name="email" placeholder="example@sumdu.edu.ua" required>
+        </div>
+        <div class="form-group">
+          <label for="password">Пароль:</label>
+          <input type="password" id="password" name="password" required>
+        </div>
+        <button type="submit" class="btn">Увійти</button>
+      </form>
+    </div>
+  </main>
+</body>
+</html>

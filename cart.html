@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Кошик - Штрих</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <header class="site-header">
+        <div class="container header-inner">
+            <a href="index.html" class="logo">Штрих<span>.</span></a>
+
+            <form class="search-form" action="catalog.html" method="get">
+                <input type="text" name="q" placeholder="Пошук канцтоварів...">
+                <button type="submit">Знайти</button>
+            </form>
+
+            <nav class="main-nav">
+                <a href="index.html">Головна</a>
+                <a href="catalog.html">Каталог</a>
+                <a href="about.html">Про нас</a>
+                <a href="admin.html">Адмін</a>
+            </nav>
+
+            <div class="header-actions">
+                <a href="auth.html" class="btn btn-outline">Увійти</a>
+                <a href="cart.html" class="btn btn-primary cart-btn">
+                    Кошик <span class="cart-badge" id="cart-count">0</span>
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <main class="container">
+        <div class="breadcrumbs">
+            <a href="index.html">Головна</a>
+            <span>/</span>
+            <span>Кошик</span>
+        </div>
+
+        <h1 style="margin-top: 8px; font-size: 1.7rem;">Кошик</h1>
+
+        <div id="order-success" class="order-alert" style="display: none; margin-top: 16px;"></div>
+
+        <div class="cart-layout" id="cart-layout">
+            <div class="cart-list" id="cart-items"></div>
+
+            <aside class="checkout-card" id="checkout-card">
+                <h2>Оформлення замовлення</h2>
+                <div class="summary-row">
+                    <span>Товарів у кошику</span>
+                    <span id="summary-qty">0</span>
+                </div>
+                <div class="summary-row">
+                    <span>Доставка</span>
+                    <span>За тарифами перевізника</span>
+                </div>
+                <div class="summary-total">
+                    <span>До сплати</span>
+                    <span id="summary-total">0.00 ₴</span>
+                </div>
+
+                <form id="checkout-form">
+                    <div class="form-group">
+                        <label for="customer-name">Ім’я та прізвище</label>
+                        <input type="text" id="customer-name" required placeholder="Іван Петренко">
+                    </div>
+                    <div class="form-group">
+                        <label for="customer-phone">Телефон</label>
+                        <input type="tel" id="customer-phone" required placeholder="+380 50 123 45 67">
+                    </div>
+                    <div class="form-group">
+                        <label for="delivery-address">Адреса або відділення Нової Пошти</label>
+                        <textarea id="delivery-address" rows="2" required placeholder="м. Суми, відділення №5"></textarea>
+                    </div>
+                    <button type="submit" class="btn btn-accent btn-block">Підтвердити замовлення</button>
+                </form>
+            </aside>
+        </div>
+    </main>
+
+    <footer class="site-footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div>
+                    <h4>Штрих</h4>
+                    <p>Інтернет-магазин канцелярських товарів для школи, університету та офісу.</p>
+                </div>
+                <div>
+                    <h4>Навігація</h4>
+                    <ul class="footer-links">
+                        <li><a href="catalog.html">Каталог товарів</a></li>
+                        <li><a href="about.html">Про магазин</a></li>
+                        <li><a href="cart.html">Кошик</a></li>
+                        <li><a href="profile.html">Особистий кабінет</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4>Контакти</h4>
+                    <ul class="footer-links">
+                        <li>м. Суми, вул. Соборна, 32</li>
+                        <li>+38 (050) 123-45-67</li>
+                        <li>info@shtrykh.ua</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <span>© 2026 Штрих. Курсовий проєкт.</span>
+                <span>Пн–Пт: 09:00–19:00, Сб: 10:00–17:00</span>
+            </div>
+        </div>
+    </footer>
+
+    <script src="js/data.js"></script>
+    <script src="js/main.js"></script>
+    <script src="js/cart.js"></script>
+</body>
+</html>

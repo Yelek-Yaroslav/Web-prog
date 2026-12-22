@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Каталог - Штрих</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <header class="site-header">
+        <div class="container header-inner">
+            <a href="index.html" class="logo">Штрих<span>.</span></a>
+
+            <form class="search-form" action="catalog.html" method="get">
+                <input type="text" name="q" id="search-input" placeholder="Пошук канцтоварів...">
+                <button type="submit">Знайти</button>
+            </form>
+
+            <nav class="main-nav">
+                <a href="index.html">Головна</a>
+                <a href="catalog.html" class="active">Каталог</a>
+                <a href="about.html">Про нас</a>
+                <a href="admin.html">Адмін</a>
+            </nav>
+
+            <div class="header-actions">
+                <a href="auth.html" class="btn btn-outline">Увійти</a>
+                <a href="cart.html" class="btn btn-primary cart-btn">
+                    Кошик <span class="cart-badge" id="cart-count">0</span>
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <main class="container">
+        <div class="breadcrumbs">
+            <a href="index.html">Головна</a>
+            <span>/</span>
+            <span>Каталог</span>
+        </div>
+
+        <div class="catalog-layout">
+            <aside class="filters-panel">
+                <div class="filters-header">
+                    <h3>Фільтри</h3>
+                    <button type="button" class="btn-link" id="reset-filters">Скинути</button>
+                </div>
+
+                <div class="filter-group">
+                    <div class="filter-group-title">Категорія</div>
+                    <div class="filter-list" id="filter-categories"></div>
+                </div>
+
+                <div class="filter-group">
+                    <div class="filter-group-title">Ціна, ₴</div>
+                    <div class="price-inputs">
+                        <input type="number" id="price-min" placeholder="Від" min="0">
+                        <input type="number" id="price-max" placeholder="До" min="0">
+                    </div>
+                </div>
+
+                <div class="filter-group">
+                    <div class="filter-group-title">Виробник</div>
+                    <div class="filter-list" id="filter-brands"></div>
+                </div>
+
+                <div class="filter-group">
+                    <div class="filter-group-title">Колір</div>
+                    <div class="filter-list" id="filter-colors"></div>
+                </div>
+
+                <div class="filter-group">
+                    <label class="filter-option">
+                        <input type="checkbox" id="filter-sale">
+                        <span>Лише акційні товари</span>
+                    </label>
+                </div>
+            </aside>
+
+            <section>
+                <div class="catalog-toolbar">
+                    <div>
+                        <h1 id="catalog-title">Каталог товарів</h1>
+                        <div class="catalog-meta" id="catalog-count">Знайдено товарів: 0</div>
+                    </div>
+
+                    <select class="sort-select" id="sort-select">
+                        <option value="newest">Спочатку новинки</option>
+                        <option value="price-asc">Від дешевих до дорогих</option>
+                        <option value="price-desc">Від дорогих до дешевих</option>
+                        <option value="name-asc">За назвою (А–Я)</option>
+                    </select>
+                </div>
+
+                <div class="products-grid" id="catalog-grid"></div>
+            </section>
+        </div>
+    </main>
+
+    <footer class="site-footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div>
+                    <h4>Штрих</h4>
+                    <p>Інтернет-магазин канцелярських товарів для школи, університету та офісу.</p>
+                </div>
+                <div>
+                    <h4>Навігація</h4>
+                    <ul class="footer-links">
+                        <li><a href="catalog.html">Каталог товарів</a></li>
+                        <li><a href="about.html">Про магазин</a></li>
+                        <li><a href="cart.html">Кошик</a></li>
+                        <li><a href="profile.html">Особистий кабінет</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4>Контакти</h4>
+                    <ul class="footer-links">
+                        <li>м. Суми, вул. Соборна, 32</li>
+                        <li>+38 (050) 123-45-67</li>
+                        <li>info@shtrykh.ua</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <span>© 2026 Штрих. Курсовий проєкт.</span>
+                <span>Пн–Пт: 09:00–19:00, Сб: 10:00–17:00</span>
+            </div>
+        </div>
+    </footer>
+
+    <script src="js/data.js"></script>
+    <script src="js/main.js"></script>
+    <script src="js/catalog.js"></script>
+</body>
+</html>

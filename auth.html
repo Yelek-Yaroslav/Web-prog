@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Вхід і реєстрація - Штрих</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <header class="site-header">
+        <div class="container header-inner">
+            <a href="index.html" class="logo">Штрих<span>.</span></a>
+
+            <form class="search-form" action="catalog.html" method="get">
+                <input type="text" name="q" placeholder="Пошук канцтоварів...">
+                <button type="submit">Знайти</button>
+            </form>
+
+            <nav class="main-nav">
+                <a href="index.html">Головна</a>
+                <a href="catalog.html">Каталог</a>
+                <a href="about.html">Про нас</a>
+                <a href="admin.html">Адмін</a>
+            </nav>
+
+            <div class="header-actions">
+                <a href="auth.html" class="btn btn-outline">Увійти</a>
+                <a href="cart.html" class="btn btn-primary cart-btn">
+                    Кошик <span class="cart-badge" id="cart-count">0</span>
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <main class="container">
+        <div class="auth-wrapper">
+            <div class="auth-tabs">
+                <button type="button" class="auth-tab active" data-tab="login">Вхід</button>
+                <button type="button" class="auth-tab" data-tab="register">Реєстрація</button>
+            </div>
+
+            <div id="auth-message" class="auth-message"></div>
+
+            <form id="login-form" class="auth-form active">
+                <div class="form-group">
+                    <label for="login-username">Логін або Email</label>
+                    <input type="text" id="login-username" required placeholder="Введіть логін">
+                </div>
+                <div class="form-group">
+                    <label for="login-password">Пароль</label>
+                    <input type="password" id="login-password" required placeholder="Введіть пароль">
+                </div>
+                <button type="submit" class="btn btn-primary btn-block">Увійти</button>
+
+                <div class="auth-hint">
+                    Демо-доступ: <strong>admin / admin</strong> (адмін-панель) або <strong>user / user</strong> (кабінет покупця).
+                </div>
+            </form>
+
+            <form id="register-form" class="auth-form">
+                <div class="form-group">
+                    <label for="reg-name">Ім’я та прізвище</label>
+                    <input type="text" id="reg-name" required placeholder="Олександр Коваленко">
+                </div>
+                <div class="form-group">
+                    <label for="reg-login">Логін</label>
+                    <input type="text" id="reg-login" required placeholder="oleksandr">
+                </div>
+                <div class="form-group">
+                    <label for="reg-email">Email</label>
+                    <input type="email" id="reg-email" required placeholder="name@example.com">
+                </div>
+                <div class="form-group">
+                    <label for="reg-phone">Телефон</label>
+                    <input type="tel" id="reg-phone" placeholder="+380 50 123 45 67">
+                </div>
+                <div class="form-group">
+                    <label for="reg-password">Пароль</label>
+                    <input type="password" id="reg-password" required minlength="4" placeholder="Мінімум 4 символи">
+                </div>
+                <div class="form-group">
+                    <label for="reg-confirm">Підтвердження пароля</label>
+                    <input type="password" id="reg-confirm" required placeholder="Повторіть пароль">
+                </div>
+                <button type="submit" class="btn btn-accent btn-block">Зареєструватися</button>
+            </form>
+        </div>
+    </main>
+
+    <footer class="site-footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div>
+                    <h4>Штрих</h4>
+                    <p>Інтернет-магазин канцелярських товарів для школи, університету та офісу.</p>
+                </div>
+                <div>
+                    <h4>Навігація</h4>
+                    <ul class="footer-links">
+                        <li><a href="catalog.html">Каталог товарів</a></li>
+                        <li><a href="about.html">Про магазин</a></li>
+                        <li><a href="cart.html">Кошик</a></li>
+                        <li><a href="profile.html">Особистий кабінет</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4>Контакти</h4>
+                    <ul class="footer-links">
+                        <li>м. Суми, вул. Соборна, 32</li>
+                        <li>+38 (050) 123-45-67</li>
+                        <li>info@shtrykh.ua</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <span>© 2026 Штрих. Курсовий проєкт.</span>
+                <span>Пн–Пт: 09:00–19:00, Сб: 10:00–17:00</span>
+            </div>
+        </div>
+    </footer>
+
+    <script src="js/data.js"></script>
+    <script src="js/main.js"></script>
+    <script src="js/auth.js"></script>
+</body>
+</html>

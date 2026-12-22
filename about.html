@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Про нас - Штрих</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <header class="site-header">
+        <div class="container header-inner">
+            <a href="index.html" class="logo">Штрих<span>.</span></a>
+
+            <form class="search-form" action="catalog.html" method="get">
+                <input type="text" name="q" placeholder="Пошук канцтоварів...">
+                <button type="submit">Знайти</button>
+            </form>
+
+            <nav class="main-nav">
+                <a href="index.html">Головна</a>
+                <a href="catalog.html">Каталог</a>
+                <a href="about.html" class="active">Про нас</a>
+                <a href="admin.html">Адмін</a>
+            </nav>
+
+            <div class="header-actions">
+                <a href="auth.html" class="btn btn-outline">Увійти</a>
+                <a href="cart.html" class="btn btn-primary cart-btn">
+                    Кошик <span class="cart-badge" id="cart-count">0</span>
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <main class="container">
+        <div class="breadcrumbs">
+            <a href="index.html">Головна</a>
+            <span>/</span>
+            <span>Про нас</span>
+        </div>
+
+        <section class="about-hero">
+            <h1>Про магазин «Штрих»</h1>
+            <p>«Штрих» - це сучасний інтернет-магазин канцелярських товарів для школярів, студентів, художників та офісів. Ми зібрали перевірені бренди письмового приладдя, паперу та товарів для творчості в одному зручному каталозі.</p>
+            <p>Наша мета - зробити вибір канцелярії швидким і прозорим: актуальні залишки, чесні ціни, зручні фільтри за характеристиками та оперативна відправка по всій Україні.</p>
+        </section>
+
+        <section class="features-grid">
+            <div class="feature-card">
+                <h3>Перевірені виробники</h3>
+                <p>Працюємо напряму з постачальниками Pilot, Stabilo, Axent, Buromax, Mondi, Marco та Touch.</p>
+            </div>
+            <div class="feature-card">
+                <h3>Швидка відправка</h3>
+                <p>Замовлення, оформлені до 16:00, комплектуються та передаються перевізнику в той же день.</p>
+            </div>
+            <div class="feature-card">
+                <h3>Зручний самовивіз</h3>
+                <p>Мешканці Сум можуть забрати замовлення безпосередньо в нашій точці видачі в центрі міста.</p>
+            </div>
+        </section>
+
+        <section class="about-contacts-grid">
+            <div class="contacts-card">
+                <h2>Контактна інформація</h2>
+                <div class="contact-row">
+                    <strong>Адреса магазину</strong>
+                    <span>м. Суми, вул. Соборна, 32</span>
+                </div>
+                <div class="contact-row">
+                    <strong>Телефони</strong>
+                    <span>+38 (050) 123-45-67<br>+38 (099) 765-43-21</span>
+                </div>
+                <div class="contact-row">
+                    <strong>Електронна пошта</strong>
+                    <span>info@shtrykh.ua</span>
+                </div>
+                <div class="contact-row">
+                    <strong>Графік роботи</strong>
+                    <span>Пн–Пт: 09:00–19:00<br>Сб: 10:00–17:00<br>Нд: вихідний</span>
+                </div>
+            </div>
+
+            <div class="map-wrapper">
+                <iframe
+                    src="https://www.openstreetmap.org/export/embed.html?bbox=34.7945%2C50.9035%2C34.8085%2C50.9115&layer=mapnik&marker=50.9077%2C34.8015"
+                    loading="lazy"
+                    title="Мапа розташування магазину Штрих">
+                </iframe>
+            </div>
+        </section>
+    </main>
+
+    <footer class="site-footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div>
+                    <h4>Штрих</h4>
+                    <p>Інтернет-магазин канцелярських товарів для школи, університету та офісу.</p>
+                </div>
+                <div>
+                    <h4>Навігація</h4>
+                    <ul class="footer-links">
+                        <li><a href="catalog.html">Каталог товарів</a></li>
+                        <li><a href="about.html">Про магазин</a></li>
+                        <li><a href="cart.html">Кошик</a></li>
+                        <li><a href="profile.html">Особистий кабінет</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4>Контакти</h4>
+                    <ul class="footer-links">
+                        <li>м. Суми, вул. Соборна, 32</li>
+                        <li>+38 (050) 123-45-67</li>
+                        <li>info@shtrykh.ua</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <span>© 2026 Штрих. Курсовий проєкт.</span>
+                <span>Пн–Пт: 09:00–19:00, Сб: 10:00–17:00</span>
+            </div>
+        </div>
+    </footer>
+
+    <script src="js/data.js"></script>
+    <script src="js/main.js"></script>
+</body>
+</html>

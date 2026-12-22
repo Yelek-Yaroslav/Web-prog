@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Товар - Штрих</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <header class="site-header">
+        <div class="container header-inner">
+            <a href="index.html" class="logo">Штрих<span>.</span></a>
+
+            <form class="search-form" action="catalog.html" method="get">
+                <input type="text" name="q" placeholder="Пошук канцтоварів...">
+                <button type="submit">Знайти</button>
+            </form>
+
+            <nav class="main-nav">
+                <a href="index.html">Головна</a>
+                <a href="catalog.html" class="active">Каталог</a>
+                <a href="about.html">Про нас</a>
+                <a href="admin.html">Адмін</a>
+            </nav>
+
+            <div class="header-actions">
+                <a href="auth.html" class="btn btn-outline">Увійти</a>
+                <a href="cart.html" class="btn btn-primary cart-btn">
+                    Кошик <span class="cart-badge" id="cart-count">0</span>
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <main class="container">
+        <div class="breadcrumbs" id="product-breadcrumb">
+            <a href="index.html">Головна</a>
+            <span>/</span>
+            <a href="catalog.html">Каталог</a>
+        </div>
+
+        <div id="product-detail"></div>
+
+        <section class="section">
+            <div class="section-header">
+                <h2 class="section-title">Схожі товари</h2>
+                <a href="catalog.html" class="section-link">Весь каталог →</a>
+            </div>
+            <div class="products-grid" id="related-products"></div>
+        </section>
+    </main>
+
+    <footer class="site-footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div>
+                    <h4>Штрих</h4>
+                    <p>Інтернет-магазин канцелярських товарів для школи, університету та офісу.</p>
+                </div>
+                <div>
+                    <h4>Навігація</h4>
+                    <ul class="footer-links">
+                        <li><a href="catalog.html">Каталог товарів</a></li>
+                        <li><a href="about.html">Про магазин</a></li>
+                        <li><a href="cart.html">Кошик</a></li>
+                        <li><a href="profile.html">Особистий кабінет</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4>Контакти</h4>
+                    <ul class="footer-links">
+                        <li>м. Суми, вул. Соборна, 32</li>
+                        <li>+38 (050) 123-45-67</li>
+                        <li>info@shtrykh.ua</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <span>© 2026 Штрих. Курсовий проєкт.</span>
+                <span>Пн–Пт: 09:00–19:00, Сб: 10:00–17:00</span>
+            </div>
+        </div>
+    </footer>
+
+    <script src="js/data.js"></script>
+    <script src="js/main.js"></script>
+    <script src="js/product.js"></script>
+</body>
+</html>

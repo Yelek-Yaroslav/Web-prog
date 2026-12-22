@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Адмін-панель - Штрих</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/admin.css">
+</head>
+<body>
+    <header class="site-header">
+        <div class="container header-inner">
+            <a href="index.html" class="logo">Штрих<span>.</span></a>
+
+            <form class="search-form" action="catalog.html" method="get">
+                <input type="text" name="q" placeholder="Пошук канцтоварів...">
+                <button type="submit">Знайти</button>
+            </form>
+
+            <nav class="main-nav">
+                <a href="index.html">Головна</a>
+                <a href="catalog.html">Каталог</a>
+                <a href="about.html">Про нас</a>
+                <a href="admin.html" class="active">Адмін</a>
+            </nav>
+
+            <div class="header-actions">
+                <a href="profile.html" class="btn btn-outline">Кабінет</a>
+                <a href="cart.html" class="btn btn-primary cart-btn">
+                    Кошик <span class="cart-badge" id="cart-count">0</span>
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <main class="container" style="padding-bottom: 48px;">
+        <div class="breadcrumbs">
+            <a href="index.html">Головна</a>
+            <span>/</span>
+            <span>Адмін-панель</span>
+        </div>
+
+        <div class="admin-header">
+            <h1>Адміністративна панель</h1>
+            <a href="catalog.html" class="btn btn-outline">Перейти до вітрини</a>
+        </div>
+
+        <div class="admin-stats">
+            <div class="admin-stat-card">
+                <span>Товарів у каталозі</span>
+                <strong id="stat-products">0</strong>
+            </div>
+            <div class="admin-stat-card">
+                <span>Категорій</span>
+                <strong id="stat-categories">0</strong>
+            </div>
+            <div class="admin-stat-card">
+                <span>Замовлень</span>
+                <strong id="stat-orders">0</strong>
+            </div>
+            <div class="admin-stat-card">
+                <span>Сума замовлень</span>
+                <strong id="stat-revenue">0 ₴</strong>
+            </div>
+        </div>
+
+        <div class="admin-tabs">
+            <button type="button" class="admin-tab active" data-panel="products-panel">Товари</button>
+            <button type="button" class="admin-tab" data-panel="categories-panel">Категорії</button>
+            <button type="button" class="admin-tab" data-panel="orders-panel">Замовлення</button>
+        </div>
+
+        <section id="products-panel" class="admin-panel active">
+            <div class="admin-card">
+                <h2 id="product-form-title">Додати новий товар</h2>
+                <form id="product-form">
+                    <input type="hidden" id="prod-id">
+                    <div class="admin-form-grid">
+                        <div class="form-group">
+                            <label for="prod-name">Назва товару</label>
+                            <input type="text" id="prod-name" required placeholder="Ручка гелева...">
+                        </div>
+                        <div class="form-group">
+                            <label for="prod-category">Категорія</label>
+                            <select id="prod-category" required></select>
+                        </div>
+                        <div class="form-group">
+                            <label for="prod-brand">Виробник</label>
+                            <input type="text" id="prod-brand" required placeholder="Pilot">
+                        </div>
+                        <div class="form-group">
+                            <label for="prod-price">Ціна</label>
+                            <div class="input-with-unit">
+                                <input type="number" id="prod-price" step="0.01" min="0" inputmode="decimal" required placeholder="120.00">
+                                <span class="input-unit">₴</span>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label for="prod-stock">Залишок (шт.)</label>
+                            <input type="number" id="prod-stock" min="0" required value="10">
+                        </div>
+                        <div class="form-group">
+                            <label for="prod-color">Колір</label>
+                            <input type="text" id="prod-color" placeholder="Синій">
+                        </div>
+                        <div class="form-group">
+                            <label for="prod-image">Зображення (файл або шлях)</label>
+                            <input type="text" id="prod-image" placeholder="img/pen.jpg">
+                        </div>
+                        <div class="form-group" style="display: flex; align-items: flex-end;">
+                            <label class="sale-toggle">
+                                <input type="checkbox" id="prod-sale">
+                                <span>Акційний товар</span>
+                            </label>
+                        </div>
+                        <div class="form-group is-hidden" id="old-price-group">
+                            <label for="prod-old-price">Стара ціна</label>
+                            <div class="input-with-unit">
+                                <input type="number" id="prod-old-price" step="0.01" min="0" inputmode="decimal" placeholder="150.00">
+                                <span class="input-unit">₴</span>
+                            </div>
+                        </div>
+                        <div class="form-group full-width">
+                            <label for="prod-desc">Опис товару</label>
+                            <textarea id="prod-desc" rows="2" placeholder="Короткі характеристики товару..."></textarea>
+                        </div>
+                    </div>
+                    <div class="admin-form-actions">
+                        <button type="submit" class="btn btn-primary" id="prod-submit-btn">Додати товар</button>
+                        <button type="button" class="btn btn-outline" id="prod-cancel-btn" style="display: none;">Скасувати</button>
+                    </div>
+                </form>
+            </div>
+
+            <div class="admin-card">
+                <h2>Список товарів</h2>
+                <div class="table-responsive">
+                    <table class="admin-table">
+                        <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>Назва</th>
+                                <th>Категорія</th>
+                                <th>Виробник</th>
+                                <th>Ціна</th>
+                                <th>Залишок</th>
+                                <th>Статус</th>
+                                <th>Дії</th>
+                            </tr>
+                        </thead>
+                        <tbody id="admin-products-tbody"></tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <section id="categories-panel" class="admin-panel">
+            <div class="admin-card">
+                <h2 id="category-form-title">Додати категорію</h2>
+                <form id="category-form" class="inline-form">
+                    <input type="hidden" id="cat-id">
+                    <div class="form-group">
+                        <label for="cat-name">Назва категорії</label>
+                        <input type="text" id="cat-name" required placeholder="Наприклад: Папки та файли">
+                    </div>
+                    <button type="submit" class="btn btn-primary" id="cat-submit-btn">Додати</button>
+                    <button type="button" class="btn btn-outline" id="cat-cancel-btn" style="display: none;">Скасувати</button>
+                </form>
+            </div>
+
+            <div class="admin-card">
+                <h2>Список категорій</h2>
+                <div class="table-responsive">
+                    <table class="admin-table">
+                        <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>Назва категорії</th>
+                                <th>Кількість товарів</th>
+                                <th>Дії</th>
+                            </tr>
+                        </thead>
+                        <tbody id="admin-categories-tbody"></tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <section id="orders-panel" class="admin-panel">
+            <div class="admin-card">
+                <h2>Замовлення покупців</h2>
+                <div class="table-responsive">
+                    <table class="admin-table">
+                        <thead>
+                            <tr>
+                                <th>№</th>
+                                <th>Дата</th>
+                                <th>Покупець</th>
+                                <th>Доставка</th>
+                                <th>Позиції</th>
+                                <th>Сума</th>
+                                <th>Статус</th>
+                            </tr>
+                        </thead>
+                        <tbody id="admin-orders-tbody"></tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="site-footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div>
+                    <h4>Штрих</h4>
+                    <p>Інтернет-магазин канцелярських товарів для школи, університету та офісу.</p>
+                </div>
+                <div>
+                    <h4>Навігація</h4>
+                    <ul class="footer-links">
+                        <li><a href="catalog.html">Каталог товарів</a></li>
+                        <li><a href="about.html">Про магазин</a></li>
+                        <li><a href="cart.html">Кошик</a></li>
+                        <li><a href="profile.html">Особистий кабінет</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4>Контакти</h4>
+                    <ul class="footer-links">
+                        <li>м. Суми, вул. Соборна, 32</li>
+                        <li>+38 (050) 123-45-67</li>
+                        <li>info@shtrykh.ua</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <span>© 2026 Штрих. Курсовий проєкт.</span>
+                <span>Пн–Пт: 09:00–19:00, Сб: 10:00–17:00</span>
+            </div>
+        </div>
+    </footer>
+
+    <script src="js/data.js"></script>
+    <script src="js/main.js"></script>
+    <script src="js/admin.js"></script>
+</body>
+</html>
